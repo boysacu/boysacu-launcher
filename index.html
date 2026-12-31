@@ -1,0 +1,340 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#090516">
+    <title>BOYSACU LAUNCHER — HYPERSPACE</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="space-background">
+    <div class="space-grid"></div>
+    <div class="space-glow glow-one"></div>
+    <div class="space-glow glow-two"></div>
+    <div class="space-glow glow-three"></div>
+    <div class="space-stars"></div>
+</div>
+
+<canvas id="spaceCanvas"></canvas>
+
+<div class="app">
+    <aside class="sidebar">
+        <div class="logo">
+            <div class="logo-icon">B</div>
+            <div>
+                <h2>BOYSACU</h2>
+                <span>HYPERSPACE EDITION</span>
+            </div>
+        </div>
+
+        <div class="sidebar-label">НАВИГАЦИЯ</div>
+        <nav>
+            <button class="menu-item active" data-page="home"><span class="nav-icon">⌂</span><span>Главная</span><span class="nav-arrow">›</span></button>
+            <button class="menu-item" data-page="versions"><span class="nav-icon">◈</span><span>Версии</span><span class="nav-arrow">›</span></button>
+            <button class="menu-item" data-page="mods"><span class="nav-icon">▣</span><span>Моды</span><span class="nav-arrow">›</span></button>
+            <button class="menu-item" data-page="settings"><span class="nav-icon">⚙</span><span>Настройки</span><span class="nav-arrow">›</span></button>
+            <button class="menu-item" data-page="profile"><span class="nav-icon">♙</span><span>Профиль</span><span class="nav-arrow">›</span></button>
+        </nav>
+
+        <div class="sidebar-promo">
+            <div class="promo-image">ENDER</div>
+            <h3>ТВОЁ ПРИКЛЮЧЕНИЕ</h3>
+            <p>Играй. Исследуй. Создавай.</p>
+            <span>BOYSACU EDITION</span>
+        </div>
+
+        <div class="sidebar-bottom">
+            <span><i class="online-dot"></i> SYSTEM ONLINE</span>
+            <small>BOYSACU LAUNCHER · 2.0</small>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <!-- ГЛАВНАЯ -->
+        <section class="page active" id="home">
+            <header class="topbar">
+                <div>
+                    <div class="page-kicker">HYPERSPACE TERMINAL</div>
+                    <h1>Главная</h1>
+                    <p>Твоя игровая вселенная начинается здесь.</p>
+                </div>
+                <div class="online-badge"><span class="online-dot"></span> SYSTEM ONLINE</div>
+            </header>
+
+            <div class="hero" id="heroCard">
+                <div class="hero-content">
+                    <div class="eyebrow"><span class="hero-line"></span> NEXT GENERATION GAMING</div>
+                    <h1>BOYSACU<br><span>LAUNCHER</span></h1>
+                    <div class="hero-slogan">ТВОЙ МИР. ТВОИ ПРАВИЛА.</div>
+                    <p>Открой портал в собственную игровую вселенную.</p>
+
+                    <div class="hero-controls">
+                        <div class="hero-select">
+                            <label for="homeVersion">ВЕРСИЯ MINECRAFT</label>
+                            <select id="homeVersion">
+                                <option value="">Загрузка версий...</option>
+                            </select>
+                        </div>
+
+                        <div class="hero-select">
+                            <label for="loaderType">ЗАГРУЗЧИК</label>
+                            <select id="loaderType">
+                                <option value="vanilla">Vanilla</option>
+                                <option value="fabric">Fabric</option>
+                                <option value="forge">Forge</option>
+                                <option value="neoforge">NeoForge</option>
+                            </select>
+                        </div>
+
+                        <div class="hero-select" id="loaderVersionWrap" style="display:none;">
+                            <label for="loaderVersion">ВЕРСИЯ ЗАГРУЗЧИКА</label>
+                            <select id="loaderVersion" disabled>
+                                <option value="">Сначала выбери загрузчик</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button id="playButton" class="play-button">▶ УСТАНОВИТЬ MINECRAFT</button>
+                    <p id="status" role="status">Готов к работе.</p>
+                </div>
+
+                <div class="hero-decoration">
+                    <div class="hero-orbit orbit-one"></div>
+                    <div class="hero-orbit orbit-two"></div>
+                    <div class="hero-decoration-circle"></div>
+                    <div class="hero-decoration-text">B</div>
+                </div>
+                <div class="hero-bottom-label">BOYSACU HYPERSPACE · 2026</div>
+            </div>
+
+            <div class="section-heading">
+                <div><span class="page-kicker">YOUR GAME DATA</span><h2>ТВОЯ ИГРА</h2></div>
+                <span class="section-caption">PLAYER STATISTICS</span>
+            </div>
+
+            <div class="dashboard">
+                <div class="dashboard-card tilt-card">
+                    <div class="dashboard-card-top"><span class="dashboard-icon">♙</span><span>ИГРОК</span></div>
+                    <h2 id="dashboardNick">PLAYER</h2>
+                    <small>ТВОЙ ИГРОВОЙ ПРОФИЛЬ</small>
+                </div>
+                <div class="dashboard-card tilt-card">
+                    <div class="dashboard-card-top"><span class="dashboard-icon">◈</span><span>ВЕРСИЯ</span></div>
+                    <h2 id="dashboardVersion">Не выбрана</h2>
+                    <small>ВЫБРАННАЯ ВЕРСИЯ MINECRAFT</small>
+                </div>
+                <div class="dashboard-card tilt-card">
+                    <div class="dashboard-card-top"><span class="dashboard-icon">▤</span><span>ОПЕРАТИВНАЯ ПАМЯТЬ</span></div>
+                    <h2 id="dashboardRam">4 GB</h2>
+                    <small>ВЫДЕЛЕННАЯ RAM</small>
+                </div>
+            </div>
+
+            <div class="home-bottom-grid">
+                <div class="content-card home-info-card tilt-card">
+                    <div class="card-heading"><span class="card-heading-icon">✦</span><h2>BOYSACU EXPERIENCE</h2></div>
+                    <p>Твоя игровая вселенная. Твои приключения. Твои правила.</p>
+                    <div class="feature-tags"><span>MINECRAFT</span><span>HYPERSPACE</span><span>GAMING</span></div>
+                </div>
+                <div class="content-card home-info-card tilt-card">
+                    <div class="card-heading"><span class="card-heading-icon">⚡</span><h2>СИСТЕМА</h2></div>
+                    <p>Все системы лаунчера готовы к работе.</p>
+                    <div class="system-status"><span class="online-dot"></span> SYSTEM READY</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ВЕРСИИ -->
+        <section class="page" id="versions">
+            <header class="topbar">
+                <div><div class="page-kicker">GAME LIBRARY</div><h1>Версии Minecraft</h1><p>Выбирай любую версию и создавай свой игровой мир.</p></div>
+                <div class="online-badge">VERSION CENTER</div>
+            </header>
+
+            <div class="version-welcome">
+                <div class="version-welcome-text">
+                    <div class="page-kicker">MINECRAFT VERSION CENTER</div>
+                    <h2>ТВОЯ ИГРОВАЯ ЭПОХА</h2>
+                    <p>От классической Alpha до последних релизов. Найди версию, которая подходит именно тебе.</p>
+                </div>
+                <div class="version-welcome-symbol">◈</div>
+            </div>
+
+            <div class="version-quick-grid">
+                <button class="version-quick-card" id="latestReleaseBtn">
+                    <span class="version-quick-icon">✦</span><span class="version-quick-label">RECOMMENDED</span>
+                    <strong>Последний релиз</strong><small>Стабильная версия Minecraft</small><span class="version-quick-arrow">↗</span>
+                </button>
+                <button class="version-quick-card" id="latestSnapshotBtn">
+                    <span class="version-quick-icon">⚡</span><span class="version-quick-label">EXPERIMENTAL</span>
+                    <strong>Последний Snapshot</strong><small>Попробуй новые функции</small><span class="version-quick-arrow">↗</span>
+                </button>
+            </div>
+
+            <div class="content-card version-library">
+                <div class="version-library-heading">
+                    <div><div class="page-kicker">YOUR COLLECTION</div><h2>БИБЛИОТЕКА ВЕРСИЙ</h2></div>
+                    <div class="version-count"><span class="online-dot"></span><span id="versionInfo">Загрузка версий...</span></div>
+                </div>
+
+                <div class="version-search-row">
+                    <div class="version-search-box"><span>⌕</span><input id="versionSearch" type="text" placeholder="Найти Minecraft 1.21.1..." autocomplete="off"></div>
+                    <select id="versionFilter" class="version-filter">
+                        <option value="all">Все версии</option>
+                        <option value="release">Release</option>
+                        <option value="snapshot">Snapshot</option>
+                        <option value="old_beta">Old Beta</option>
+                        <option value="old_alpha">Old Alpha</option>
+                    </select>
+                </div>
+
+                <div class="version-library-caption"><span>ДОСТУПНЫЕ ВЕРСИИ</span><span>ВЫБЕРИ СВОЮ ВЕРСИЮ</span></div>
+                <div id="versionList" class="version-grid" role="listbox" aria-label="Версии Minecraft">
+                    <div class="version-loading"><span class="version-loading-icon">◈</span><strong>Загружаем Minecraft...</strong><small>Получаем список доступных версий</small></div>
+                </div>
+
+                <div class="selected-version-panel">
+                    <div class="selected-version-icon">B</div>
+                    <div class="selected-version-details">
+                        <div class="page-kicker">SELECTED VERSION</div>
+                        <h2 id="selectedVersionName">Версия не выбрана</h2>
+                        <p id="selectedVersionType">Выбери версию Minecraft в библиотеке.</p>
+                        <p id="selectedVersionJava">Java будет подобрана автоматически.</p>
+                    </div>
+                    <button id="chooseVersionBtn" class="play-button" disabled>ВЫБРАТЬ ВЕРСИЮ</button>
+                </div>
+                <p id="loaderInfo" class="version-loader-info">Загрузчик не выбран.</p>
+            </div>
+        </section>
+
+        <!-- МОДЫ -->
+        <section class="page" id="mods">
+            <header class="topbar">
+                <div><div class="page-kicker">MOD CENTER</div><h1>Моды</h1><p>Создай собственную сборку Minecraft.</p></div>
+                <div class="online-badge">MODIFICATIONS</div>
+            </header>
+            <div class="content-card mods-hero tilt-card">
+                <div class="mods-symbol">✦</div><h2>ТВОЯ ИГРА — ТВОИ ПРАВИЛА</h2>
+                <p>Добавляй новые возможности, меняй игровой мир и создавай уникальные приключения.</p>
+                <div class="feature-tags"><span>FABRIC</span><span>FORGE</span><span>NEOFORGE</span></div>
+                <p class="setting-note">Поддержка установки модов будет добавлена следующим этапом.</p>
+            </div>
+        </section>
+
+        <!-- НАСТРОЙКИ -->
+        <section class="page" id="settings">
+            <header class="topbar">
+                <div><div class="page-kicker">CONFIGURATION</div><h1>Настройки</h1><p>Настрой BOYSACU под себя.</p></div>
+                <div class="online-badge">SYSTEM SETTINGS</div>
+            </header>
+
+            <div class="content-card settings-section">
+                <div class="settings-heading"><span class="settings-icon">◈</span><div><h2>Основные настройки</h2><p>Персонализация игрового профиля</p></div></div>
+                <div class="setting-row"><div><label for="username">Игровой ник</label><p class="setting-note">Имя твоего персонажа</p></div><input id="username" type="text" placeholder="Твой ник"></div>
+                <div class="setting-row"><div><label for="launcherLanguage">Язык лаунчера</label><p class="setting-note">Язык интерфейса</p></div><select id="launcherLanguage"><option value="ru">Русский</option><option value="en">English</option></select></div>
+                <div class="setting-row"><div><label>Папка Minecraft</label><p class="setting-note">Место хранения игровых файлов</p></div><button id="gameFolder" type="button">Выбрать папку</button></div>
+            </div>
+
+            <div class="content-card settings-section">
+                <div class="settings-heading"><span class="settings-icon">⚡</span><div><h2>Производительность</h2><p>Ресурсы для Minecraft</p></div></div>
+                <div class="setting-row"><div><label for="ram">Оперативная память</label><p class="setting-note">Максимальный объём RAM в мегабайтах</p></div><input id="ram" type="number" min="1024" max="32768" step="512" value="4096"></div>
+                <div class="setting-row"><div><label>Рекомендуемое значение</label><p class="setting-note">Для большинства сборок подойдёт 4–6 GB</p></div><span class="setting-value">4096–6144 MB</span></div>
+            </div>
+
+            <div class="content-card settings-section">
+                <div class="settings-heading"><span class="settings-icon">☕</span><div><h2>Java</h2><p>Среда выполнения Minecraft</p></div></div>
+                <div class="java-status"><div class="java-status-indicator"></div><div><strong>Автоматическое обнаружение</strong><p class="setting-note">Лаунчер ищет установленную Java при установке игры.</p></div></div>
+                <div class="setting-row"><div><label>Путь к Java</label><p class="setting-note">Можно указать файл вручную</p></div><button id="selectJava" type="button">Выбрать Java</button></div>
+                <div class="setting-row"><div><label>Текущая Java</label><p class="setting-note">Путь к выбранному файлу</p></div><span id="javaInfo" class="setting-value">Автоматический поиск</span></div>
+                <div class="setting-row"><div><label>Проверка Java</label><p class="setting-note">Проверить доступность Java</p></div><button id="checkJava" type="button">Проверить Java</button></div>
+                <p id="javaStatus" class="settings-status"></p>
+            </div>
+
+            <div class="content-card settings-section">
+                <div class="settings-heading"><span class="settings-icon">✧</span><div><h2>Внешний вид</h2><p>Оформление лаунчера</p></div></div>
+                <div class="setting-row"><div><label for="themeSelect">Цветовая тема</label><p class="setting-note">Стиль интерфейса</p></div><select id="themeSelect"><option value="cyber">Cyberpunk</option><option value="dark">Dark</option></select></div>
+                <div class="setting-row"><div><label for="glowEffect">Неоновое свечение</label><p class="setting-note">Свечение элементов интерфейса</p></div><input id="glowEffect" type="checkbox" checked></div>
+                <div class="setting-row"><div><label for="backgroundEffect">Фоновые эффекты</label><p class="setting-note">Декоративные эффекты</p></div><input id="backgroundEffect" type="checkbox" checked></div>
+            </div>
+
+            <!-- НОВЫЙ РАЗДЕЛ: ФАЙЛЫ И ФОТО -->
+            <div class="content-card settings-section">
+                <div class="settings-heading">
+                    <span class="settings-icon">✦</span>
+                    <div>
+                        <h2>Мои файлы и фон</h2>
+                        <p>Сделай свой BOYSACU уникальным</p>
+                    </div>
+                </div>
+
+                <div class="setting-row">
+                    <div>
+                        <label>Выбрать любой файл</label>
+                        <p class="setting-note">Выбери файл на компьютере и посмотри его расположение.</p>
+                    </div>
+                    <button id="selectAnyFile" type="button">📁 Выбрать файл</button>
+                </div>
+
+                <div class="file-path" id="selectedFilePath">
+                    Файл ещё не выбран
+                </div>
+
+                <div class="setting-row">
+                    <div>
+                        <label>Собственная фотография</label>
+                        <p class="setting-note">Установи изображение в качестве фона лаунчера.</p>
+                    </div>
+                    <button id="selectBackgroundImage" type="button">🖼 Выбрать фото</button>
+                </div>
+
+                <div class="background-preview" id="backgroundPreview">
+                    <span>ТВОЯ ФОТОГРАФИЯ ПОЯВИТСЯ ЗДЕСЬ</span>
+                </div>
+
+                <div class="file-path" id="backgroundImagePath">
+                    Собственный фон ещё не выбран
+                </div>
+
+                <button id="removeBackgroundImage" class="danger-button" type="button">
+                    Вернуть стандартный фон
+                </button>
+            </div>
+
+            <div class="content-card settings-section">
+                <div class="settings-heading"><span class="settings-icon">⚙</span><div><h2>Дополнительно</h2><p>Обслуживание лаунчера</p></div></div>
+                <div class="setting-row"><div><label for="autoUpdate">Автоматические обновления</label><p class="setting-note">Разрешить проверку обновлений лаунчера</p></div><input id="autoUpdate" type="checkbox" checked></div>
+                <div class="setting-row"><div><label>Версия лаунчера</label><p class="setting-note">Текущая версия приложения</p></div><span class="setting-value">2.0 HYPERSPACE</span></div>
+            </div>
+
+            <div class="settings-actions">
+                <button id="saveSettings" class="play-button">СОХРАНИТЬ НАСТРОЙКИ</button>
+                <button id="resetSettings" class="danger-button">СБРОСИТЬ НАСТРОЙКИ</button>
+            </div>
+            <p id="settingsStatus" class="settings-status"></p>
+        </section>
+
+        <!-- ПРОФИЛЬ -->
+        <section class="page" id="profile">
+            <header class="topbar">
+                <div><div class="page-kicker">PLAYER CENTER</div><h1>Профиль</h1><p>Твоя игровая личность.</p></div>
+                <div class="online-badge">PLAYER PROFILE</div>
+            </header>
+            <div class="content-card profile-card tilt-card">
+                <div class="profile-avatar">B</div><h2>МОЙ ПРОФИЛЬ</h2><p>Настрой имя своего игрового персонажа.</p>
+                <label for="profileNick">Игровой ник</label>
+                <input id="profileNick" type="text" placeholder="Введи ник">
+                <button id="saveProfile" class="play-button">СОХРАНИТЬ ПРОФИЛЬ</button>
+                <p id="profileStatus"></p>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<script src="renderer.js"></script>
+</body>
+</html>

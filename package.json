@@ -1,0 +1,52 @@
+
+{
+  "name": "boysacu-launcher",
+  "version": "1.0.0",
+  "description": "BOYSACU LAUNCHER - HYPERSPACE",
+  "author": "BOYSACU",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win nsis"
+  },
+  "dependencies": {
+    "minecraft-java-core": "^4.2.9",
+    "node-launcher-kit": "3.0.0"
+  },
+  "devDependencies": {
+    "electron": "34.5.8",
+    "electron-builder": "26.18.0"
+  },
+  "allowScripts": {
+    "electron@34.5.8": true
+  },
+  "build": {
+    "appId": "com.boysacu.launcher",
+    "productName": "BOYSACU LAUNCHER",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "**/*",
+      "!dist",
+      "!node_modules/.cache"
+    ],
+    "win": {
+      "icon": "BOYSACU_ICON.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "BOYSACU LAUNCHER"
+    }
+  }
+}
